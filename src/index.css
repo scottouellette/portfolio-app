@@ -29,6 +29,11 @@ html {
   -webkit-text-size-adjust: 100%; /* 2 */
 }
 
+::selection {
+  background: #f09387;
+  color: #36393a;
+}
+
 /* Sections
 	 ========================================================================== */
 
@@ -398,7 +403,7 @@ html {
   border-radius: 3px;
   box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
   clip: auto !important;
-  color: #21759b;
+  color: #e1e0d5;
   display: block;
   font-size: 14px;
   font-size: 0.875rem;
@@ -487,12 +492,16 @@ video {
 /*--------------------------------------------------------------
 7. Typography
 --------------------------------------------------------------*/
+:root {
+  --page-gutter: 1.25rem;
+}
+
 body,
 button,
 input,
 select,
 textarea {
-  color: #404040;
+  color: #2a2b2e;
   font-family: "Roboto", sans-serif;
   font-size: 18px;
   font-size: 1.125rem;
@@ -510,18 +519,18 @@ h6 {
 }
 
 .site-header {
-  text-align: center;
-  background-color: #eee;
-  padding: 0 1.25rem;
+  text-align: left;
+  background-color: #d6e5e0;
+  padding: 0 var(--page-gutter);
 }
 
 p.site-title {
-  font-size: 3rem;
+  font-size: 1.5rem;
   margin: 0.625rem 0;
 }
 
 p.site-title a {
-  color: #0085ba;
+  color: #4e535a;
   text-decoration: none;
 }
 
@@ -585,8 +594,8 @@ big {
 8. Elements
 --------------------------------------------------------------*/
 body {
-  background: #fff;
-  color: #000;
+  background: #d6e5e0;
+  color: #4e535a;
   min-height: 100vh;
 }
 
@@ -655,17 +664,17 @@ table {
 9. Links
 --------------------------------------------------------------*/
 a {
-  color: hsl(197, 100%, 36%);
+  color: #4e535a;
 }
 
 a:visited {
-  color: hsl(197, 100%, 36%);
+  color: #4e535a;
 }
 
 a:hover,
 a:focus,
 a:active {
-  color: hsl(197, 100%, 20%);
+  color: #4e535a;
 }
 
 a:focus {
@@ -689,6 +698,74 @@ a:active {
   min-height: 100vh;
 }
 
+#main {
+  padding: 0 var(--page-gutter);
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 5rem;
+}
+
+.home-content,
+.projects-column {
+  min-width: 0;
+}
+
+.projects-column h2,
+.projects-column h3 {
+  margin-top: 0;
+  font-family: inherit;
+}
+
+.projects-cta {
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: #d6e5e0;
+  color: #2a2b2e;
+  cursor: pointer;
+  font: inherit;
+}
+
+.projects-cta:hover,
+.projects-cta:focus-visible {
+  background: #c3d8d1;
+}
+
+.projects-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.project-preview {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #d6e5e0;
+}
+
+.project-preview:last-child {
+  border-bottom: 0;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 26.25rem;
+  object-fit: contain;
+  object-position: top;
+  margin-bottom: 0.75rem;
+  background-color: #d6e5e0;
+}
+
+.project-preview h3 {
+  margin: 0 0 0.5rem;
+}
+
+.project-highlights {
+  white-space: pre-line;
+}
+
 .blank-page {
   min-height: 100vh;
 }
@@ -696,19 +773,6 @@ a:active {
 #main article {
   position: relative;
   margin-bottom: 5rem;
-}
-
-#main article::after {
-  content: "";
-  position: absolute;
-  bottom: -3rem;
-  left: 0;
-  right: 0;
-  display: block;
-  width: 12.5rem;
-  height: 1px;
-  margin: 0 auto;
-  background-color: #aaa;
 }
 
 .site-navigation ul {
@@ -728,13 +792,13 @@ a:active {
 }
 
 .site-navigation a.active {
-  color: hsl(197, 100%, 20%);
+  color: #2a2b2e;
   text-decoration: underline;
 }
 
 footer {
   padding: 1.25rem;
-  background-color: #eee;
+  background-color: #d6e5e0;
 }
 
 footer p {
@@ -762,4 +826,15 @@ footer p {
   height: 300px;
   object-fit: cover;
   background-color: #eee;
+}
+
+@media (max-width: 700px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#root,
+#root * {
+  font-size: 0.95rem;
 }

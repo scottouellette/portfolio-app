@@ -1,1 +1,1 @@
-export const restBase = "https://scottouellette.com/portfolio/wp-json/wp/v2";
+export const restBase = "https://scottouellette.com/portfolio/wp-json/wp/v2/";

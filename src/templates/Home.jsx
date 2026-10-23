@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import Loading from "../utilities/Loading";
 import { restBase } from "../utilities/Utilities";
 
-const Home = () => {
-  const restPath = restBase + "home";
+const Home = ({ onProjectsToggle, projectsOpen }) => {
+  const restPath = restBase + "pages/11";
   const [restData, setData] = useState([]);
   const [isLoaded, setLoadStatus] = useState(false);
 
@@ -25,7 +25,7 @@ const Home = () => {
     <>
       {isLoaded ? (
         <>
-          <title>{`${restData.title.rendered} | Mindset Headless`}</title>
+          <title>{`${restData.title.rendered} scott`}</title>
           <article id={`post-${restData.id}`}>
             <h1>{restData.title.rendered}</h1>
             <div
@@ -33,6 +33,15 @@ const Home = () => {
               dangerouslySetInnerHTML={{ __html: restData.content.rendered }}
             ></div>
           </article>
+          <button
+            className="projects-cta"
+            type="button"
+            onClick={onProjectsToggle}
+            aria-expanded={projectsOpen}
+            aria-controls="projects-preview"
+          >
+            {projectsOpen ? "Hide projects" : "View my projects"}
+          </button>
         </>
       ) : (
         <Loading />
