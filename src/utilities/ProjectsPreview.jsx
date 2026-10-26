@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Loading from "./Loading";
+import ProjectGallery from "./ProjectGallery";
 import { restBase } from "./Utilities";
 
 const formatCompletionMonth = (value) => {
@@ -27,7 +28,6 @@ const ProjectsPreview = ({ children }) => {
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
-  const projectDetailsRef = useRef(null);
 
   useEffect(() => {
     let isActive = true;
@@ -44,9 +44,7 @@ const ProjectsPreview = ({ children }) => {
         if (isActive) setProjects(projectData);
       } catch {
         if (isActive) {
-          setError(
-            "Projects could not be loaded. Check that the projects post type is available in the WordPress REST API.",
-          );
+          setError("Projects could not be loaded.");
         }
       } finally {
         if (isActive) setIsLoading(false);
@@ -64,13 +62,6 @@ const ProjectsPreview = ({ children }) => {
     (project) => project.id === selectedProjectId,
   );
   const acf = selectedProject?.acf ?? {};
-  const featuredImage = selectedProject?._embedded?.["wp:featuredmedia"]?.[0];
-  const screenshot = acf.featured_screenshot ?? featuredImage;
-  const screenshotUrl =
-    screenshot?.url ??
-    screenshot?.source_url ??
-    screenshot?.sizes?.large ??
-    screenshot?.sizes?.medium_large;
   const technologies = Array.isArray(acf.technologies)
     ? acf.technologies.map((item) => item.technology).filter(Boolean)
     : [];
@@ -81,10 +72,7 @@ const ProjectsPreview = ({ children }) => {
 
   useEffect(() => {
     if (selectedProjectId !== null) {
-      projectDetailsRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [selectedProjectId]);
 
@@ -137,28 +125,15 @@ const ProjectsPreview = ({ children }) => {
         aria-live="polite"
       >
         {selectedProject && (
-          <article
-            className="project-preview"
-            key={selectedProject.id}
-            ref={projectDetailsRef}
-          >
+          <article className="project-preview" key={selectedProject.id}>
             <h2>{selectedProject.title.rendered}</h2>
             {acf.completion_date && (
-              <p>
-                <strong>Completed:</strong> {acf.completion_date}
-              </p>
+              <p>{formatCompletionMonth(acf.completion_date)}</p>
             )}
-            {screenshotUrl && (
-              <img
-                src={screenshotUrl}
-                alt={
-                  screenshot.alt ||
-                  screenshot.alt_text ||
-                  selectedProject.title.rendered
-                }
-                loading="lazy"
-              />
-            )}
+            <ProjectGallery
+              key={selectedProject.id}
+              project={selectedProject}
+            />
             {technologies.length > 0 && (
               <ul className="technology-list" aria-label="Technologies">
                 {technologies.map((technology) => (
