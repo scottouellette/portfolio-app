@@ -82,7 +82,7 @@ button,
 input,
 select,
 textarea {
-  color: var(--color-control-text);
+  color: var(--color-text);
   font: inherit;
 }
 
@@ -248,6 +248,11 @@ ins {
 }
 
 /* 5. Project Picker */
+.project-picker {
+  padding-top: 1rem;
+  border-top: 1px dotted var(--color-text);
+}
+
 .project-picker h2 {
   margin-bottom: 0.75rem;
   font-family: inherit;
@@ -269,7 +274,7 @@ ins {
   border: 0;
   border-bottom: 1px solid var(--color-border);
   background: transparent;
-  color: var(--color-control-text);
+  color: var(--color-text);
   font: inherit;
   text-align: left;
   transition: background-color 150ms ease;
