@@ -26,7 +26,7 @@ const Home = () => {
     <>
       {isLoaded ? (
         <>
-          <title>{`${restData.title.rendered} scott`}</title>
+          <title>scott.</title>
           <ProjectsPreview>
             <section className="home-content">
               <article id={`post-${restData.id}`}>
