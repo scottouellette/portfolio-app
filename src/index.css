@@ -27,6 +27,7 @@
 html {
   line-height: 1.15; /* 1 */
   -webkit-text-size-adjust: 100%; /* 2 */
+  scrollbar-gutter: stable;
 }
 
 ::selection {
@@ -704,13 +705,59 @@ a:active {
 
 .home-layout {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 5rem;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 8rem;
 }
 
 .home-content,
 .projects-column {
   min-width: 0;
+}
+
+.project-picker {
+  margin-top: 2rem;
+}
+
+.project-picker h2 {
+  margin: 0 0 0.75rem;
+  font-family: inherit;
+}
+
+.project-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-picker-button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid #d6e5e0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.project-picker-button[aria-pressed="true"] .project-picker-name {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.project-picker-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0.2em;
+}
+
+.project-picker-date {
+  flex: 0 0 auto;
+  opacity: 0.7;
 }
 
 .projects-column h2,
@@ -719,26 +766,8 @@ a:active {
   font-family: inherit;
 }
 
-.projects-cta {
-  padding: 0.75rem 1rem;
-  border: 0;
-  background: #d6e5e0;
-  color: #2a2b2e;
-  cursor: pointer;
-  font: inherit;
-}
-
-.projects-cta:hover,
-.projects-cta:focus-visible {
-  background: #c3d8d1;
-}
-
-.projects-list {
-  display: grid;
-  gap: 1.5rem;
-}
-
 .project-preview {
+  margin-bottom: 0;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid #d6e5e0;
 }
@@ -753,13 +782,29 @@ a:active {
   height: auto;
   max-height: 26.25rem;
   object-fit: contain;
-  object-position: top;
+  object-position: left;
   margin-bottom: 0.75rem;
   background-color: #d6e5e0;
 }
 
 .project-preview h3 {
   margin: 0 0 0.5rem;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.technology-list li {
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.25rem;
+  background: #4e535a;
+  color: #d6e5e0;
 }
 
 .project-highlights {
