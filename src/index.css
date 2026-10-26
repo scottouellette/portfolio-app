@@ -248,17 +248,28 @@ ins {
 }
 
 /* 5. Project Picker */
-.project-picker {
+.project-picker,
+.contact-section {
   padding-top: 1rem;
   border-top: 1px dotted var(--color-text);
 }
 
-.project-picker h2 {
+.project-picker h2,
+.contact-section h2 {
   margin-bottom: 0.75rem;
   font-family: inherit;
 }
 
 .project-picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;

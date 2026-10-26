@@ -23,7 +23,7 @@ const formatCompletionMonth = (value) => {
   }).format(date);
 };
 
-const ProjectsPreview = ({ children }) => {
+const ProjectsPreview = ({ children, contact }) => {
   const [projects, setProjects] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -114,6 +114,7 @@ const ProjectsPreview = ({ children }) => {
             ))}
           </ul>
         </section>
+        {contact}
       </section>
       <aside
         className="projects-column"

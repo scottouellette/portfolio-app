@@ -27,10 +27,43 @@ const Home = () => {
       {isLoaded ? (
         <>
           <title>scott.</title>
-          <ProjectsPreview>
+          <ProjectsPreview
+            contact={
+              <section
+                className="contact-section"
+                aria-labelledby="contact-title"
+              >
+                <h2 id="contact-title">Contact</h2>
+                <ul className="contact-links">
+                  <li>
+                    <a href="mailto:scottouellette5@gmail.com">
+                      scottouellette5@gmail.com
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/in/scottalanouellette/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/scottouellette"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            }
+          >
             <section className="home-content">
               <article id={`post-${restData.id}`}>
-                {restData.title.rendered && <h1>{restData.title.rendered}</h1>}
                 <div
                   className="entry-content"
                   dangerouslySetInnerHTML={{
