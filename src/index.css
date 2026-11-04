@@ -334,7 +334,6 @@ ins {
   gap: 1rem;
   padding: 0.75rem 0;
   border: 0;
-  border-bottom: 1px solid var(--color-border);
   background: transparent;
   color: var(--color-text);
   font: inherit;
@@ -350,14 +349,86 @@ ins {
   color: var(--color-page);
 }
 
+.project-picker-name {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.project-picker-connector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  min-width: 1rem;
+  flex: 1 1 auto;
+  align-self: center;
+  overflow: hidden;
+}
+
+.star-icon {
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible;
+  fill: var(--color-selection);
+  stroke: var(--color-text);
+  stroke-linejoin: round;
+  stroke-width: 1.5px;
+}
+
+.project-picker-button:hover .star-icon,
+.project-picker-button[aria-pressed="true"] .star-icon {
+  stroke: var(--color-page);
+}
+
 .project-picker-date {
   flex: 0 0 auto;
   opacity: 0.7;
 }
 
+.project-picker-connector .star-icon {
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
 /* 6. Project Details */
 .projects-column {
   min-width: 0;
+}
+
+.projects-column-empty {
+  display: grid;
+  min-height: calc(100vh - 5rem);
+  place-items: center;
+}
+
+.projects-empty-state {
+  position: relative;
+  width: 9.5rem;
+  height: 8.5rem;
+}
+
+#root .projects-empty-state .star-icon {
+  position: absolute;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.projects-empty-state .star-icon:nth-child(1) {
+  top: 0;
+  left: 3rem;
+  transform: rotate(12deg);
+}
+
+.projects-empty-state .star-icon:nth-child(2) {
+  top: 2.5rem;
+  left: 0;
+  transform: rotate(-17deg);
+}
+
+.projects-empty-state .star-icon:nth-child(3) {
+  top: 3.25rem;
+  right: 0;
+  transform: rotate(24deg);
 }
 
 .projects-column h2 {
@@ -384,12 +455,42 @@ ins {
 
 .project-preview > a:hover,
 .project-preview > a:focus-visible {
-  color: var(--color-selection-text);
+  color: var(--color-selection);
 }
 
 .project-screenshots {
   display: grid;
   gap: 1rem;
+}
+
+.project-screenshot-open-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-selection);
+  border-radius: 0.25rem;
+  background: transparent;
+  box-shadow: 0 0.25rem 0.75rem rgb(60 47 47 / 12%);
+  cursor: zoom-in;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.project-screenshot-open-button img {
+  transition: transform 180ms ease;
+}
+
+.project-screenshot-open-button:hover img,
+.project-screenshot-open-button:focus-visible img {
+  transform: scale(1.01);
+}
+
+.project-screenshot-open-button:hover,
+.project-screenshot-open-button:focus-visible {
+  box-shadow: 0 0.5rem 1.25rem rgb(60 47 47 / 20%);
+  transform: translateY(-2px);
 }
 
 .project-screenshot-controls {
@@ -447,11 +548,12 @@ ins {
 .technology-list li {
   padding: 0.25rem 0.65rem;
   border-radius: 0.25rem;
-  background: var(--color-text);
+  background: var(--color-selection);
   color: var(--color-page);
 }
 
-.project-highlights {
+.project-case-study-section p {
+  margin: 0;
   white-space: pre-line;
 }
 
@@ -497,6 +599,47 @@ ins {
   background: var(--color-row-hover);
 }
 
+.project-screenshot-lightbox {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  place-items: center;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-page);
+}
+
+.project-screenshot-lightbox::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+
+.project-screenshot-lightbox-content {
+  display: flex;
+  max-width: 100%;
+  max-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-screenshot-lightbox-image {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 9rem);
+  object-fit: contain;
+}
+
+.project-screenshot-lightbox-controls {
+  color: var(--color-page);
+}
+
 /* 7. Motion and Responsive Layout */
 @media (prefers-reduced-motion: reduce) {
   .project-picker-button {
@@ -505,6 +648,14 @@ ins {
 
   .project-screenshots img {
     animation: none;
+  }
+
+  .project-screenshot-open-button img {
+    transition: none;
+  }
+
+  .project-screenshot-open-button {
+    transition: none;
   }
 }
 

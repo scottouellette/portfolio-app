@@ -10,6 +10,11 @@ const ProjectDetails = ({ project }) => {
     typeof acf.urls === "string" && /^https?:\/\//i.test(acf.urls)
       ? acf.urls
       : "";
+  const caseStudySections = [
+    { title: "Project Overview", content: acf.project_overview },
+    { title: "My Contribution", content: acf.my_contribution },
+    { title: "Reflection", content: acf.reflection },
+  ].filter(({ content }) => typeof content === "string" && content.trim());
 
   return (
     <article className="project-preview" key={project.id}>
@@ -25,12 +30,15 @@ const ProjectDetails = ({ project }) => {
           ))}
         </ul>
       )}
-      {acf.project_highlights && (
-        <p className="project-highlights">{acf.project_highlights}</p>
-      )}
+      {caseStudySections.map(({ title, content }) => (
+        <section className="project-case-study-section" key={title}>
+          <h3>{title}</h3>
+          <p>{content}</p>
+        </section>
+      ))}
       {projectUrl && (
         <a href={projectUrl} target="_blank" rel="noreferrer">
-          Visit project
+          Visit {project.title.rendered}
         </a>
       )}
     </article>

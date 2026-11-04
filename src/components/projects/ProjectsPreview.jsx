@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import StarIcon from "../StarIcon";
 import Loading from "../Loading";
 import { restBase } from "../../config/api";
 import ProjectDetails from "./ProjectDetails";
@@ -93,6 +94,17 @@ const ProjectsPreview = ({ children, contact }) => {
                   <span className="project-picker-name">
                     {project.title.rendered}
                   </span>
+                  <span
+                    className="project-picker-connector"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 80 }, (_, starIndex) => (
+                      <StarIcon
+                        className="star-icon"
+                        key={starIndex}
+                      />
+                    ))}
+                  </span>
                   <span className="project-picker-date">
                     {formatCompletionMonth(project.acf?.completion_date)}
                   </span>
@@ -104,7 +116,11 @@ const ProjectsPreview = ({ children, contact }) => {
         {contact}
       </section>
       <aside
-        className="projects-column"
+        className={
+          selectedProject
+            ? "projects-column"
+            : "projects-column projects-column-empty"
+        }
         aria-label={
           selectedProject
             ? `${selectedProject.title.rendered} details`
@@ -112,7 +128,15 @@ const ProjectsPreview = ({ children, contact }) => {
         }
         aria-live="polite"
       >
-        {selectedProject && <ProjectDetails project={selectedProject} />}
+        {selectedProject ? (
+          <ProjectDetails project={selectedProject} />
+        ) : (
+          <div className="projects-empty-state" aria-hidden="true">
+            {[0, 1, 2].map((starIndex) => (
+              <StarIcon className="star-icon" key={starIndex} />
+            ))}
+          </div>
+        )}
       </aside>
       {isMobile && selectedProject && (
         <ProjectDetailsDialog
