@@ -455,6 +455,48 @@ ins {
   white-space: pre-line;
 }
 
+.project-details-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem;
+  overflow: auto;
+  border: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.project-details-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.project-details-dialog-header {
+  position: sticky;
+  z-index: 1;
+  top: -1.25rem;
+  display: flex;
+  justify-content: flex-start;
+  margin: -1.25rem -1.25rem 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-page);
+}
+
+.project-details-dialog-header button {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--color-selection);
+  color: var(--color-page);
+  cursor: pointer;
+  font: inherit;
+}
+
+.project-details-dialog-header button:hover {
+  background: var(--color-row-hover);
+}
+
 /* 7. Motion and Responsive Layout */
 @media (prefers-reduced-motion: reduce) {
   .project-picker-button {
@@ -483,5 +525,11 @@ ins {
     left: -3.5rem;
     border-left: 1px dotted var(--color-text);
     content: "";
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-column {
+    display: none;
   }
 }
