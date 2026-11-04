@@ -1,20 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 import StarIcon from "../StarIcon";
 import Loading from "../Loading";
+import portrait from "../../assets/me.png";
 import { restBase } from "../../config/api";
 import ProjectDetails from "./ProjectDetails";
 import ProjectDetailsDialog from "./ProjectDetailsDialog";
+import PortraitDialog from "./PortraitDialog";
 import formatCompletionMonth from "../../utils/formatCompletionMonth";
 
 const ProjectsPreview = ({ children, contact }) => {
   const [projects, setProjects] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
+  const [showPortrait, setShowPortrait] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [isMobile, setIsMobile] = useState(() =>
     window.matchMedia("(max-width: 768px)").matches,
   );
   const selectedProjectButtonRef = useRef(null);
+  const portraitLinkRef = useRef(null);
+
+  const handleContentClick = (event) => {
+    const portraitLink = event.target.closest('a[href="#portrait"]');
+    if (!portraitLink) return;
+
+    event.preventDefault();
+    portraitLinkRef.current = portraitLink;
+    setSelectedProjectId(null);
+    setShowPortrait((isVisible) => !isVisible);
+  };
 
   useEffect(() => {
     let isActive = true;
@@ -65,7 +79,7 @@ const ProjectsPreview = ({ children, contact }) => {
 
   return (
     <main id="main" className="home-layout">
-      <section className="home-content">
+      <section className="home-content" onClick={handleContentClick}>
         {children}
         <section
           className="project-picker"
@@ -86,6 +100,7 @@ const ProjectsPreview = ({ children, contact }) => {
                   aria-pressed={selectedProjectId === project.id}
                   onClick={(event) => {
                     selectedProjectButtonRef.current = event.currentTarget;
+                    setShowPortrait(false);
                     setSelectedProjectId((currentId) =>
                       currentId === project.id ? null : project.id,
                     );
@@ -116,20 +131,22 @@ const ProjectsPreview = ({ children, contact }) => {
         {contact}
       </section>
       <aside
-        className={
-          selectedProject
-            ? "projects-column"
-            : "projects-column projects-column-empty"
-        }
+        className={`projects-column${showPortrait ? " projects-column-portrait" : ""}${!selectedProject && !showPortrait ? " projects-column-empty" : ""}`}
         aria-label={
           selectedProject
             ? `${selectedProject.title.rendered} details`
+            : showPortrait
+              ? "Portrait of Scott Ouellette"
             : "Project details"
         }
         aria-live="polite"
       >
         {selectedProject ? (
           <ProjectDetails project={selectedProject} />
+        ) : showPortrait ? (
+          <figure className="portrait-view">
+            <img src={portrait} alt="Portrait of Scott Ouellette" />
+          </figure>
         ) : (
           <div className="projects-empty-state" aria-hidden="true">
             {[0, 1, 2].map((starIndex) => (
@@ -143,6 +160,12 @@ const ProjectsPreview = ({ children, contact }) => {
           project={selectedProject}
           onClose={() => setSelectedProjectId(null)}
           returnFocusRef={selectedProjectButtonRef}
+        />
+      )}
+      {isMobile && showPortrait && (
+        <PortraitDialog
+          onClose={() => setShowPortrait(false)}
+          returnFocusRef={portraitLinkRef}
         />
       )}
     </main>
