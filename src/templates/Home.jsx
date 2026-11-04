@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import Loading from "../utilities/Loading";
-import { restBase } from "../utilities/Utilities";
-import ProjectsPreview from "../utilities/ProjectsPreview";
+import Loading from "../components/Loading";
+import ProjectsPreview from "../components/projects/ProjectsPreview";
+import { restBase } from "../config/api";
 
 const Home = () => {
   const restPath = restBase + "pages/11";

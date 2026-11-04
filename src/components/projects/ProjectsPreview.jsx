@@ -1,33 +1,20 @@
-import { useEffect, useState } from "react";
-import Loading from "./Loading";
-import ProjectGallery from "./ProjectGallery";
-import { restBase } from "./Utilities";
-
-const formatCompletionMonth = (value) => {
-  if (!value) return "Date not set";
-
-  const formattedDate =
-    /^([A-Za-z]+)\s+\d{1,2}(?:st|nd|rd|th)?,\s*(\d{4})$/.exec(value);
-  if (formattedDate) return `${formattedDate[1]} ${formattedDate[2]}`;
-
-  const compactDate = /^(\d{4})(\d{2})(\d{2})$/.exec(String(value));
-  const date = compactDate
-    ? new Date(Date.UTC(+compactDate[1], +compactDate[2] - 1, +compactDate[3]))
-    : new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
-};
+import { useEffect, useRef, useState } from "react";
+import StarIcon from "../StarIcon";
+import Loading from "../Loading";
+import { restBase } from "../../config/api";
+import ProjectDetails from "./ProjectDetails";
+import ProjectDetailsDialog from "./ProjectDetailsDialog";
+import formatCompletionMonth from "../../utils/formatCompletionMonth";
 
 const ProjectsPreview = ({ children, contact }) => {
   const [projects, setProjects] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia("(max-width: 768px)").matches,
+  );
+  const selectedProjectButtonRef = useRef(null);
 
   useEffect(() => {
     let isActive = true;
@@ -61,20 +48,20 @@ const ProjectsPreview = ({ children, contact }) => {
   const selectedProject = projects.find(
     (project) => project.id === selectedProjectId,
   );
-  const acf = selectedProject?.acf ?? {};
-  const technologies = Array.isArray(acf.technologies)
-    ? acf.technologies.map((item) => item.technology).filter(Boolean)
-    : [];
-  const projectUrl =
-    typeof acf.urls === "string" && /^https?:\/\//i.test(acf.urls)
-      ? acf.urls
-      : "";
 
   useEffect(() => {
-    if (selectedProjectId !== null) {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    const updateIsMobile = (event) => setIsMobile(event.matches);
+
+    mediaQuery.addEventListener("change", updateIsMobile);
+    return () => mediaQuery.removeEventListener("change", updateIsMobile);
+  }, []);
+
+  useEffect(() => {
+    if (selectedProjectId !== null && !isMobile) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [selectedProjectId]);
+  }, [isMobile, selectedProjectId]);
 
   return (
     <main id="main" className="home-layout">
@@ -97,14 +84,26 @@ const ProjectsPreview = ({ children, contact }) => {
                   className="project-picker-button"
                   type="button"
                   aria-pressed={selectedProjectId === project.id}
-                  onClick={() =>
+                  onClick={(event) => {
+                    selectedProjectButtonRef.current = event.currentTarget;
                     setSelectedProjectId((currentId) =>
                       currentId === project.id ? null : project.id,
-                    )
-                  }
+                    );
+                  }}
                 >
                   <span className="project-picker-name">
                     {project.title.rendered}
+                  </span>
+                  <span
+                    className="project-picker-connector"
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 80 }, (_, starIndex) => (
+                      <StarIcon
+                        className="star-icon"
+                        key={starIndex}
+                      />
+                    ))}
                   </span>
                   <span className="project-picker-date">
                     {formatCompletionMonth(project.acf?.completion_date)}
@@ -117,7 +116,11 @@ const ProjectsPreview = ({ children, contact }) => {
         {contact}
       </section>
       <aside
-        className="projects-column"
+        className={
+          selectedProject
+            ? "projects-column"
+            : "projects-column projects-column-empty"
+        }
         aria-label={
           selectedProject
             ? `${selectedProject.title.rendered} details`
@@ -125,34 +128,23 @@ const ProjectsPreview = ({ children, contact }) => {
         }
         aria-live="polite"
       >
-        {selectedProject && (
-          <article className="project-preview" key={selectedProject.id}>
-            <h2>{selectedProject.title.rendered}</h2>
-            {acf.completion_date && (
-              <p>{formatCompletionMonth(acf.completion_date)}</p>
-            )}
-            <ProjectGallery
-              key={selectedProject.id}
-              project={selectedProject}
-            />
-            {technologies.length > 0 && (
-              <ul className="technology-list" aria-label="Technologies">
-                {technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
-            )}
-            {acf.project_highlights && (
-              <p className="project-highlights">{acf.project_highlights}</p>
-            )}
-            {projectUrl && (
-              <a href={projectUrl} target="_blank" rel="noreferrer">
-                Visit project
-              </a>
-            )}
-          </article>
+        {selectedProject ? (
+          <ProjectDetails project={selectedProject} />
+        ) : (
+          <div className="projects-empty-state" aria-hidden="true">
+            {[0, 1, 2].map((starIndex) => (
+              <StarIcon className="star-icon" key={starIndex} />
+            ))}
+          </div>
         )}
       </aside>
+      {isMobile && selectedProject && (
+        <ProjectDetailsDialog
+          project={selectedProject}
+          onClose={() => setSelectedProjectId(null)}
+          returnFocusRef={selectedProjectButtonRef}
+        />
+      )}
     </main>
   );
 };
