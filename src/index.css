@@ -11,13 +11,21 @@ Table of Contents
 
 :root {
   --page-gutter: 1.25rem;
-  --color-page: #d6e5e0;
-  --color-text: #4e535a;
-  --color-control-text: #2a2b2e;
-  --color-selection: #f09387;
-  --color-selection-text: #36393a;
-  --color-row-hover: #cbd9d4;
-  --color-border: #d6e5e0;
+  --color-page: #fafafa;
+  --color-text: #3c2f2f;
+  --color-control-text: #3c2f2f;
+  --color-selection: #5c775c;
+  --color-selection-text: #fafafa;
+  --color-row-hover: #5c775c;
+  --color-border: #3c2f2f;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
 /* 1. Base and Typography */
@@ -39,7 +47,7 @@ body {
   margin: 0;
   background: var(--color-page);
   color: var(--color-text);
-  font-family: "Roboto", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.95rem;
   line-height: 1.5;
   padding: 0.5rem 1.2rem;
@@ -69,9 +77,22 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-family: "Maitree", sans-serif;
+  font-family: inherit;
   font-size: inherit;
   line-height: inherit;
+}
+
+#root h1,
+#root h2,
+#root h3,
+#root h4,
+#root h5,
+#root h6 {
+  font-size: 1.15rem;
+}
+
+#root .site-title {
+  font-size: 1.25rem;
 }
 
 p {
@@ -124,6 +145,10 @@ figcaption {
 
 .entry-content {
   display: flow-root;
+}
+
+.home-content .entry-content > figure:first-child {
+  background-color: var(--color-page);
 }
 
 .entry-content > :last-child {
@@ -186,7 +211,7 @@ kbd,
 samp,
 tt,
 var {
-  font-family: monospace, monospace;
+  font-family: inherit;
 }
 
 pre {
@@ -220,7 +245,7 @@ ins {
 }
 
 .site-title a {
-  color: var(--color-text);
+  color: var(--color-selection);
   text-decoration: none;
 }
 
@@ -275,6 +300,32 @@ ins {
   list-style: none;
 }
 
+.contact-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-links a:hover span,
+.contact-links a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.contact-links svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+
 .project-picker-button {
   display: flex;
   width: 100%;
@@ -288,17 +339,15 @@ ins {
   color: var(--color-text);
   font: inherit;
   text-align: left;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .project-picker-button:hover,
 .project-picker-button[aria-pressed="true"] {
   background: var(--color-row-hover);
-}
-
-.project-picker-button[aria-pressed="true"] .project-picker-name {
-  text-decoration: underline;
-  text-underline-offset: 0.16em;
+  color: var(--color-page);
 }
 
 .project-picker-date {
@@ -335,12 +384,35 @@ ins {
 
 .project-preview > a:hover,
 .project-preview > a:focus-visible {
-  color: var(--color-control-text);
+  color: var(--color-selection-text);
 }
 
 .project-screenshots {
   display: grid;
   gap: 1rem;
+}
+
+.project-screenshot-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.project-screenshot-controls button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.project-screenshot-controls button:hover {
+  background: var(--color-selection);
+  color: var(--color-page);
 }
 
 .project-preview img {
@@ -398,5 +470,18 @@ ins {
   .home-layout {
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
     gap: 7rem;
+  }
+
+  .projects-column {
+    position: relative;
+  }
+
+  .projects-column::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -3.5rem;
+    border-left: 1px dotted var(--color-text);
+    content: "";
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const ProjectGallery = ({ project }) => {
   const [screenshotIndex, setScreenshotIndex] = useState(0);
@@ -22,16 +22,6 @@ const ProjectGallery = ({ project }) => {
         activeScreenshot?.sizes?.large ??
         activeScreenshot?.sizes?.medium_large);
 
-  useEffect(() => {
-    if (screenshots.length < 2) return undefined;
-
-    const intervalId = window.setInterval(() => {
-      setScreenshotIndex((index) => (index + 1) % screenshots.length);
-    }, 5000);
-
-    return () => window.clearInterval(intervalId);
-  }, [screenshots.length]);
-
   if (!screenshotUrl) return null;
 
   return (
@@ -51,6 +41,33 @@ const ProjectGallery = ({ project }) => {
         }
         loading="lazy"
       />
+      {screenshots.length > 1 && (
+        <div className="project-screenshot-controls">
+          <button
+            type="button"
+            aria-label="Previous screenshot"
+            onClick={() =>
+              setScreenshotIndex(
+                (index) => (index - 1 + screenshots.length) % screenshots.length,
+              )
+            }
+          >
+            ←
+          </button>
+          <span aria-live="polite">
+            {screenshotIndex + 1} / {screenshots.length}
+          </span>
+          <button
+            type="button"
+            aria-label="Next screenshot"
+            onClick={() =>
+              setScreenshotIndex((index) => (index + 1) % screenshots.length)
+            }
+          >
+            →
+          </button>
+        </div>
+      )}
     </div>
   );
 };
